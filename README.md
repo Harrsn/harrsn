@@ -26,7 +26,6 @@ I build and run the stuff behind a regional fiber ISP in West Virginia: OLTs and
 |---|---|---|
 | [**faucet**](https://github.com/Harrsn/faucet) | Python · FastAPI · Docker | Sonarr + Radarr + Overseerr in one container. Search, grab, sort, request, track. |
 | [**HarrisonOS**](https://github.com/Harrsn/HarrisonOS) | Shell | Debian-based distro with KDE Plasma, built my way. |
-| [**Easter-Bunny-Tracker**](https://github.com/Harrsn/Easter-Bunny-Tracker) | Flask · JS | Real-time holiday tracker built for the City of South Charleston. |
 
 ### `show logging` — guestbook
 
