@@ -1,64 +1,71 @@
-# Credit to https://github.com/openscript/openscript :)
+# Rewrites the block between <!-- Guestbook --> and <!-- /Guestbook --> in README.md
+# from the latest comments on the issue titled "Guestbook".
+# Original idea: https://github.com/openscript/openscript
 
+name: Guestbook
 
 on:
   issue_comment:
     types: [created, edited, deleted]
 
-name: Guestbook
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: readme-writes
+  cancel-in-progress: false
 
 jobs:
   update_guestbook:
-    name: Update guestbook
     if: ${{ github.event.issue.title == 'Guestbook' }}
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-      - name: Update guestbook from comments
-        uses: actions/github-script@v6
+      - uses: actions/checkout@v4
+
+      - name: Render guestbook from comments
+        uses: actions/github-script@v7
         with:
           script: |
-            const truncateString = (str, num) => str.length > num ? str.slice(0, num) + "..." : str;
+            const fs = require('fs');
 
-            const query = `query($owner:String!, $name:String!, $issue_number:Int!) {
-              repository(owner:$owner, name:$name){
-                issue(number:$issue_number) {
-                  comments(first:5,orderBy:{direction:DESC, field:UPDATED_AT}) {
-                    nodes {
-                      author {
-                        avatarUrl(size: 24)
-                        login
-                        url
-                      }
-                      bodyText
-                      updatedAt
+            const { repository } = await github.graphql(`
+              query($owner:String!, $name:String!, $n:Int!) {
+                repository(owner:$owner, name:$name) {
+                  issue(number:$n) {
+                    comments(last: 8) {
+                      nodes { author { login url avatarUrl(size: 24) } bodyText createdAt }
                     }
                   }
                 }
-              }
-            }`;
-            const variables = {
-              owner: context.repo.owner,
-              name: context.repo.repo,
-              issue_number: context.issue.number
-            }
-            
-            const result = await github.graphql(query, variables)
-            const renderComments = (comments) => {
-              return comments.reduce((prev, curr) => {
-                let text = curr.bodyText.replace(/(\r\n|\r|\n)/g, "<br />").replace('|', '&#124;');
-                text = truncateString(text, 125);
-                return `${prev}| <a href="${curr.author.url}"><img width="24" src="${curr.author.avatarUrl}" alt="${curr.author.login}" /> ${curr.author.login}</a> |${new Date(curr.updatedAt).toLocaleString()}|${text}|\n`;
-              }, "| Name | Date | Message |\n|---|---|---|\n");
-            };
-            const fileSystem = require('fs');
-            const readme = fileSystem.readFileSync('README.md', 'utf8');
-            fileSystem.writeFileSync('README.md', readme.replace(/(?<=<!-- Guestbook -->.*\n)[\S\s]*?(?=<!-- \/Guestbook -->|$(?![\n]))/gm, renderComments(result.repository.issue.comments.nodes)), 'utf8');
-      - name: Push guestbook update
+              }`, { owner: context.repo.owner, name: context.repo.repo, n: context.issue.number });
+
+            // Comment text is untrusted: escape HTML and table pipes, collapse newlines, cap length.
+            const clean = s => s
+              .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+              .replace(/\|/g, '&#124;').replace(/\r?\n+/g, ' ').trim();
+            const cap = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+
+            const rows = repository.issue.comments.nodes
+              .filter(c => c.author)                       // deleted users come back null
+              .reverse()                                   // newest first
+              .map(c => {
+                const d = new Date(c.createdAt).toISOString().slice(0, 10);
+                const who = `<a href="${c.author.url}"><img width="20" src="${c.author.avatarUrl}" alt="${c.author.login}" /> ${c.author.login}</a>`;
+                return `| \`${d}\` | ${who} | ${cap(clean(c.bodyText), 140)} |`;
+              });
+
+            const table = ['| date | from | message |', '|---|---|---|', ...rows].join('\n');
+            const readme = fs.readFileSync('README.md', 'utf8');
+            const re = /(<!-- Guestbook -->\n)[\s\S]*?(\n<!-- \/Guestbook -->)/;
+            if (!re.test(readme)) core.setFailed('Guestbook markers not found in README.md');
+            fs.writeFileSync('README.md', readme.replace(re, `$1${table}$2`));
+
+      - name: Commit if changed
         run: |
-          git config --global user.name 'Github Actions'
-          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am ':sparkles: update guestbook'
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet README.md && { echo "no change"; exit 0; }
+          git commit -am "chore(guestbook): new entry [skip ci]"
+          git pull --rebase --autostash
           git push

@@ -1,0 +1,42 @@
+name: Refresh BGP table
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # daily, 09:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/build_bgp.py", ".github/workflows/bgp.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-writes
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build assets/bgp.svg
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/build_bgp.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/bgp.svg
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "chore(bgp): refresh peer table [skip ci]"
+          git pull --rebase --autostash
+          git push
