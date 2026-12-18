@@ -7,7 +7,7 @@
 <text x="430.0" y="21" text-anchor="middle" fill="#6e7681" style="font-size:12px">core-rtr01 — live · rebuilt daily by GitHub Actions</text>
 <text x="24" y="58" fill="#58a6ff">core-rtr01# <tspan fill="#c9d1d9">show bgp summary</tspan></text>
 <text x="24" y="78" fill="#6e7681">BGP router identifier 10.3.0.4, local AS number 65304</text>
-<text x="24" y="98" fill="#6e7681">8 neighbors · 3 prefixes (stars) received · refreshed 2026-12-17 15:51 UTC</text>
+<text x="24" y="98" fill="#6e7681">8 neighbors · 3 prefixes (stars) received · refreshed 2026-12-18 15:48 UTC</text>
 <text x="24" y="126" fill="#6e7681">Neighbor</text>
 <text x="254" y="126" fill="#6e7681">Lang</text>
 <text x="384" y="126" fill="#6e7681">PfxRcd</text>
@@ -19,42 +19,42 @@
 <text x="254" y="152" fill="#58a6ff">JavaScript</text>
 <text x="384" y="152" fill="#c9d1d9">0</text>
 <text x="454" y="152" fill="#c9d1d9">0</text>
-<text x="524" y="152" fill="#6e7681">2d10h</text>
+<text x="524" y="152" fill="#6e7681">3d10h</text>
 <circle cx="629" cy="147" r="4" fill="#3fb950"/>
 <text x="640" y="152" fill="#3fb950">Established</text>
 <a href="https://github.com/Harrsn/faucet" target="_blank"><text x="24" y="172" fill="#c9d1d9">faucet</text></a>
 <text x="254" y="172" fill="#58a6ff">Python</text>
 <text x="384" y="172" fill="#c9d1d9">2</text>
 <text x="454" y="172" fill="#c9d1d9">0</text>
-<text x="524" y="172" fill="#6e7681">3d13h</text>
+<text x="524" y="172" fill="#6e7681">4d13h</text>
 <circle cx="629" cy="167" r="4" fill="#3fb950"/>
 <text x="640" y="172" fill="#3fb950">Established</text>
 <a href="https://github.com/Harrsn/israphel-codex" target="_blank"><text x="24" y="192" fill="#c9d1d9">israphel-codex</text></a>
 <text x="254" y="192" fill="#58a6ff">HTML</text>
 <text x="384" y="192" fill="#c9d1d9">0</text>
 <text x="454" y="192" fill="#c9d1d9">0</text>
-<text x="524" y="192" fill="#6e7681">9w5d</text>
+<text x="524" y="192" fill="#6e7681">9w6d</text>
 <circle cx="629" cy="187" r="4" fill="#d29922"/>
 <text x="640" y="192" fill="#d29922">Active</text>
 <a href="https://github.com/Harrsn/HarrisonOS" target="_blank"><text x="24" y="212" fill="#c9d1d9">HarrisonOS</text></a>
 <text x="254" y="212" fill="#58a6ff">Shell</text>
 <text x="384" y="212" fill="#c9d1d9">0</text>
 <text x="454" y="212" fill="#c9d1d9">0</text>
-<text x="524" y="212" fill="#6e7681">36w1d</text>
+<text x="524" y="212" fill="#6e7681">36w2d</text>
 <circle cx="629" cy="207" r="4" fill="#f85149"/>
 <text x="640" y="212" fill="#f85149">Idle</text>
 <a href="https://github.com/Harrsn/store" target="_blank"><text x="24" y="232" fill="#c9d1d9">store</text></a>
 <text x="254" y="232" fill="#58a6ff">HTML</text>
 <text x="384" y="232" fill="#c9d1d9">0</text>
 <text x="454" y="232" fill="#c9d1d9">0</text>
-<text x="524" y="232" fill="#6e7681">1y21w</text>
+<text x="524" y="232" fill="#6e7681">1y22w</text>
 <circle cx="629" cy="227" r="4" fill="#f85149"/>
 <text x="640" y="232" fill="#f85149">Idle</text>
 <a href="https://github.com/Harrsn/discord" target="_blank"><text x="24" y="252" fill="#c9d1d9">discord</text></a>
 <text x="254" y="252" fill="#58a6ff">HTML</text>
 <text x="384" y="252" fill="#c9d1d9">0</text>
 <text x="454" y="252" fill="#c9d1d9">0</text>
-<text x="524" y="252" fill="#6e7681">1y21w</text>
+<text x="524" y="252" fill="#6e7681">1y22w</text>
 <circle cx="629" cy="247" r="4" fill="#f85149"/>
 <text x="640" y="252" fill="#f85149">Idle</text>
 <a href="https://github.com/Harrsn/portfolio" target="_blank"><text x="24" y="272" fill="#c9d1d9">portfolio</text></a>
